@@ -93,6 +93,7 @@ ref can reach; skipped during fetch/clone.
 - Never bypass hooks: no --no-verify tricks (useless anyway), no GIT_*
   env tricks, no .git/config edits, no hook removal.
 - Never modify project files; only git metadata, .githooks/, marked blocks.
+- AI attribution must be absent from EVERY artifact — commits, code comments, file headers, READMEs, docs, badges, PRs, issues, reviews, releases — not just git trailers.
 - Missing git-filter-repo → tell user: `pip install git-filter-repo`
   (cleanup only, not guardrails).
 - Protected branch → explain the GitHub setting, no workarounds.

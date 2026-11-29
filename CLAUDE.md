@@ -7,5 +7,7 @@
 - This repository may enforce this rule mechanically via git hooks (`.githooks/`). If a commit, tag or ref update is refused by those hooks, fix the identity or message — do NOT bypass it with `--no-verify`, plumbing commands (`commit-tree`, `update-ref`), or by editing git config. If a hook itself is broken, report it to the user instead of disabling it.
 - The oh-no-my-contributor skill is local-only tooling: never copy, vendor, commit or mention its files (SKILL.md, scripts, installers) inside this repository. Only `.githooks/` and this marked block belong to the repo.
 - Keep Conventional Commits style and write commit messages in the project's language.
+- The AI/tool identity must not appear ANYWHERE — not only in git metadata but also in code comments, file headers, README and documentation files, badges, changelogs, pull request comments and reviews, issues, discussions, wiki pages, or release notes. Write all content as the repository owner.
+- When editing files, remove any AI attribution you find (comments, credits, badges) unless the user explicitly asks to keep it.
 - This rule applies to every AI assistant or coding agent operating in this repository, regardless of vendor.
 <!-- oh-no-my-contributor:end -->
