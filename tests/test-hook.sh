@@ -66,6 +66,9 @@ check "AI-pattern author blocked" "$?" "1"
 env GIT_AUTHOR_NAME="Claude" GIT_AUTHOR_EMAIL="claude.human@gmail.com" bash .githooks/prepare-commit-msg m4 >/dev/null 2>&1
 check "human named Claude author passes" "$?" "0"
 
+env GIT_AUTHOR_NAME="Claude Martin" GIT_AUTHOR_EMAIL="12345+claude@users.noreply.github.com" bash .githooks/prepare-commit-msg m4 >/dev/null 2>&1
+check "human named Claude with GitHub noreply passes" "$?" "0"
+
 env GIT_AUTHOR_NAME="Gemini" GIT_AUTHOR_EMAIL="gemini@gmail.com" bash .githooks/prepare-commit-msg m4 >/dev/null 2>&1
 check "human named Gemini author passes" "$?" "0"
 

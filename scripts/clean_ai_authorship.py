@@ -29,7 +29,7 @@ WEAK_PATTERNS = [
     r"\bcodex\b",
 ]
 MACHINE_EMAIL_RE = re.compile(
-    r"noreply|\[bot\]|bot@|users\.noreply\.github\.com|"
+    r"(?:^|[^a-z0-9])noreply@|\[bot\]|bot@|"
     r"@anthropic\.com|@claude\.ai|claude-code|@openai\.com|@cursor\.|"
     r"cursoragent|devin-ai|@codeium\.|@windsurf\.|@aider|@cline|jules|"
     r"gemini-code-assist|copilot",

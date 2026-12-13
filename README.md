@@ -89,6 +89,30 @@ knows the rules before it commits.
 
 </details>
 
+<details>
+<summary><b style="font-size: 1.5em">Checked on every agent action</b></summary>
+
+A skill is only read when the agent decides the task matches it. To have
+every git and GitHub CLI command checked anyway, register the Claude Code
+PreToolUse hook once:
+
+```bash
+python install/install-agent-hook.py                  # all projects (~/.claude/settings.json)
+python install/install-agent-hook.py --scope project  # this repo only (.claude/settings.json)
+python install/install-agent-hook.py --uninstall
+```
+
+Before each `git commit|push|tag|merge|rebase|am|cherry-pick` or
+`gh pr|issue|release|repo` call, `scripts/agent_guard.py` blocks AI
+trailers (inline or in a `-F` message file), identity overrides and hook
+bypasses, and otherwise reminds the agent of the rules. Your other hooks
+are kept and the settings file is backed up first.
+
+Other agents (Codex, Cursor, Gemini, Copilot) have no shared hook system:
+they rely on the instruction block and the git hooks.
+
+</details>
+
 <details open>
 <summary><b style="font-size: 1.5em">Install</b></summary>
 
@@ -193,16 +217,19 @@ seconds and `.ohnmc.bak` files keep your pre-install copies.
 oh-no-my-contributor/
 ├── SKILL.md                     # agent workflow: scan → clean → protect
 ├── scripts/
-│   └── clean_ai_authorship.py   # verified history rewriter
+│   ├── clean_ai_authorship.py   # verified history rewriter
+│   └── agent_guard.py           # Claude Code PreToolUse guard for git/gh
 ├── assets/
 │   ├── prepare-commit-msg.sh    # commit gate (identity + trailer strip)
 │   ├── reference-transaction.sh # ref gate: catches plumbing/tag bypasses
 │   └── ai-attribution-block.md  # rules injected into agent instruction files
 ├── install/
 │   ├── install.sh / install.ps1 # idempotent, conflict-aware installer
-│   └── uninstall.sh / .ps1      # removes only what was added
+│   ├── uninstall.sh / .ps1      # removes only what was added
+│   └── install-agent-hook.py    # registers the guard in Claude Code settings
 ├── tests/
-│   └── test-hook.sh             # hook test matrix
+│   ├── test-hook.sh             # hook test matrix
+│   └── test_agent_guard.py      # guard + settings installer tests
 └── .github/workflows/test.yml   # CI: hooks on 3 OS, installer, cleanup script
 ```
 

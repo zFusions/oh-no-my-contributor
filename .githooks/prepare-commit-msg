@@ -15,7 +15,7 @@ ident() { git var "$1" 2>/dev/null | sed -E 's/[[:space:]]+[0-9]+[[:space:]]+[+-
 
 STRONG_RE='devin-ai-integration|devin\.ai|cursoragent|copilot|@anthropic\.com|claude\.ai|claude-code|openai|chatgpt|gemini-code-assist|google-labs-jules|aider|windsurf|codeium|cline|amazon[- ]?q|\[bot\]@|(^|[^a-z0-9])bot@'
 WEAK_RE='(^|[^a-z0-9_])(claude|cursor|devin|gemini|chatgpt|codex)([^a-z0-9_]|$)'
-MACHINE_RE='noreply|\[bot\]|users\.noreply\.github\.com|@anthropic\.com|@claude\.ai|claude-code|@openai\.com|@cursor\.|cursoragent|devin-ai|@codeium\.|@windsurf\.|@aider|@cline|jules|gemini-code-assist|copilot'
+MACHINE_RE='(^|[^a-z0-9])noreply@|\[bot\]|@anthropic\.com|@claude\.ai|claude-code|@openai\.com|@cursor\.|cursoragent|devin-ai|@codeium\.|@windsurf\.|@aider|@cline|jules|gemini-code-assist|copilot'
 TOOL_RE='devin|claude|anthropic|cursor|copilot|chatgpt|openai|codex|gemini|jules|aider|windsurf|codeium|cline|amazon[- ]?q|gpt'
 
 is_ai() {
@@ -45,7 +45,7 @@ if [ -n "$msg" ] && [ -f "$msg" ]; then
             if (tolower(s) ~ strong) return 1
             if (tolower(s) ~ weak) {
                 em = s; sub(/.*</, "", em); sub(/>.*/, "", em)
-                if (em ~ mach) return 1
+                if (tolower(em) ~ mach) return 1
             }
             return 0
         }
